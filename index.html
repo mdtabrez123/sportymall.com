@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SportyMall — All Sports. One Mall.</title>
+    <meta name="description"
+        content="SportyMall: From cricket bats to gym mats — get everything you need to stay in the game." />
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23F57C00'/%3E%3Cpath d='M5 22c6 3 16 4 22-2' stroke='%230D47A1' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.overrides.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#" aria-label="SportyMall Home">
+                <img class="logo-img" src="images/logo.png" alt="sportyMALL logo" />
+            </a>
+
+            <!-- Header search (goes to shop.html?q=...) -->
+            <form id="navSearchForm" class="d-none d-md-flex ms-3" role="search" aria-label="Search products">
+                <div class="input-group search-group">
+                    <input id="navSearchInput" type="search" class="form-control"
+                        placeholder="Search products or names..." aria-label="Search products">
+                    <button id="navSearchBtn" class="btn btn-outline-secondary" type="submit" aria-label="Search"><i
+                            class="bi bi-search"></i></button>
+                </div>
+            </form>
+            <div class="header-actions">
+                <a href="index.html" class="btn btn-outline-secondary icon-btn" aria-label="Home">
+                    <i class="bi bi-house-fill"></i>
+                </a>
+                <div class="dropdown">
+                    <button class="btn btn-light border-0 p-2" type="button" id="accountMenu" data-bs-toggle="dropdown"
+                        aria-expanded="false" aria-label="My account">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="7" r="4" stroke="#0D47A1" stroke-width="2" />
+                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="#0D47A1" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountMenu">
+                        <li><a class="dropdown-item" href="login.html">Login</a></li>
+                        <li><a class="dropdown-item" href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <a href="cart.html" class="btn btn-outline-primary icon-btn cart-btn" aria-label="Cart">
+                    <i class="bi bi-cart-fill"></i>
+                    <span class="badge bg-danger">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"
+                        aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"
+                        aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"
+                        aria-label="Slide 3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="hero-slide" data-slide="1">
+                            <div class="container hero-inner">
+                                <h1>Welcome to <span class="highlight">SportyMall</span></h1>
+                                <p>From cricket bats to gym mats — get everything you need to stay in the game.</p>
+                                <a class="btn btn-primary" href="shop.html">Shop Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="hero-slide" data-slide="2">
+                            <div class="container hero-inner">
+                                <h1>30% Off All <span class="highlight">Sports Gear</span></h1>
+                                <p>Limited time offer on selected items. Grab the best deals today!</p>
+                                <a class="btn btn-primary" href="shop.html">Shop Deals</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="hero-slide" data-slide="3">
+                            <div class="container hero-inner">
+                                <h1>New <span class="highlight">Collections</span></h1>
+                                <p>Discover the latest in sports fashion and professional equipment.</p>
+                                <a class="btn btn-primary" href="shop.html">Explore Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- <section class="categories container" id="shop" aria-label="Popular categories">
+            <div class="cat-grid">
+                <a class="cat" id="cricket" ><span class="icon" aria-hidden="true">🏏</span><span class="label">Cricket Gear</span></a>
+                <a class="cat" id="football" href="#"><span class="icon" aria-hidden="true">⚽</span><span class="label">Football Essentials</span></a>
+                <a class="cat" id="gym" href="#"><span class="icon" aria-hidden="true">🏋️</span><span class="label">Gym &amp; Fitness</span></a>
+                <a class="cat" id="running" href="#"><span class="icon" aria-hidden="true">🏃</span><span class="label">Running &amp; Training</span></a>
+                <a class="cat" id="badminton" href="#"><span class="icon" aria-hidden="true">🏸</span><span class="label">Badminton</span></a>
+            </div>
+        </section> -->
+
+        <section class="brands">
+            <div class="container">
+                <h2>Our Featured Brands</h2>
+                <div class="brands-container">
+                    <div class="brands-track">
+                        <div class="brand-item">
+                            <img src="images/nike-brand-logo.jpg" alt="Nike">
+                        </div>
+                        <div class="brand-item">
+                            <img src="images/adidas-brand-logo.jpg" alt="Adidas">
+                        </div>
+                        <div class="brand-item">
+                            <img src="images/puma-brand-logo.png" alt="Puma">
+                        </div>
+                        <div class="brand-item">
+                            <img src="images/underarmour-brand-logo.png" alt="Under Armour">
+                        </div>
+                        <div class="brand-item">
+                            <img src="images/nb-brand-logo.png" alt="New Balance">
+                        </div>
+                        <div class="brand-item">
+                            <img src="images/reebok-brand-logo.jpg" alt="Reebok">
+                        </div>
+                        <!-- Duplicate for seamless scrolling -->
+                        <div class="brand-item">
+                            <img src="images/nike-brand-logo.jpg" alt="Nike">
+                        </div>
+                        <div class="brand-item">
+                            <img src="images/adidas-brand-logo.jpg" alt="Adidas">
+                        </div>
+                        <div class="brand-item">
+                            <img src="images/puma-brand-logo.png" alt="Puma">
+                        </div>
+                        <div class="brand-item">
+                            <img src="images/underarmour-brand-logo.png" alt="Under Armour">
+                        </div>
+                        <div class="brand-item">
+                            <img src="images/nb-brand-logo.png" alt="New Balance">
+                        </div>
+                        <div class="brand-item">
+                            <img src="images/reebok-brand-logo.jpg" alt="Reebok">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="diwali-offer py-5">
+            <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between diwali-gap">
+                <div class="diwali-text">
+                    <h2 class="m-0">Diwali Dhamaka — Up to 30% OFF 🎆</h2>
+                    <p class="lead m-0">Celebrate with exclusive deals across all categories. Limited time Diwali
+                        offers.</p>
+                </div>
+                <div class="diwali-cta">
+                    <a class="btn btn-warning btn-lg" href="shop.html?offer=diwali" role="button">Shop Diwali Deals</a>
+                    <a class="btn btn-outline-light ms-2 d-none d-md-inline" href="offers.html?tag=diwali">Learn
+                        More</a>
+                </div>
+            </div>
+        </section>
+        <section class="container trending-products" aria-label="Trending products">
+            <div class="row g-3">
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="card h-100 product-card">
+                        <span class="badge bg-warning">New</span>
+                        <span class="badge bg-danger badge-sale">30% OFF</span>
+                        <img class="product-img" src="images/pro-cricate-bat.webp" alt="Cricket Bat" />
+                        <div class="card-body position-relative">
+                            <h5 class="card-title mb-1"><a href="shop.html?q=Pro%20Cricket%20Bat"
+                                    class="stretched-link text-dark text-decoration-none d-block text-truncate"
+                                    title="Pro Cricket Bat">Pro Cricket Bat</a></h5>
+                            <div class="d-flex justify-content-between align-items-center"><span
+                                    class="fw-bold"><del>$99</del> <span class="text-danger">$69.30</span></span><a
+                                    class="btn btn-primary btn-sm" href="shop.html">Buy</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="card h-100 product-card">
+                        <span class="badge bg-danger badge-sale">30% OFF</span>
+                        <img class="product-img" src="images/football-p1.jpg" alt="Football" />
+                        <div class="card-body position-relative">
+                            <h5 class="card-title mb-1"><a href="shop.html?q=Match%20Football"
+                                    class="stretched-link text-dark text-decoration-none d-block text-truncate"
+                                    title="Match Football">Bolt Football</a></h5>
+                            <div class="d-flex justify-content-between align-items-center"><span
+                                    class="fw-bold"><del>$39</del> <span class="text-danger">$27.30</span></span><a
+                                    class="btn btn-primary btn-sm" href="shop.html">Buy</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="card h-100 product-card">
+                        <span class="badge bg-danger badge-sale">30% OFF</span>
+                        <img class="product-img" src="images/shose-p1.avif" alt="Running Shoes" />
+                        <div class="card-body position-relative">
+                            <h5 class="card-title mb-1"><a href="shop.html?q=Cushion%20Run%20Shoes"
+                                    class="stretched-link text-dark text-decoration-none d-block text-truncate"
+                                    title="Cushion Run Shoes">Cushion Run Shoes</a></h5>
+                            <div class="d-flex justify-content-between align-items-center"><span
+                                    class="fw-bold"><del>$79</del> <span class="text-danger">$55.30</span></span><a
+                                    class="btn btn-primary btn-sm" href="shop.html">Buy</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="card h-100 product-card">
+                        <span class="position-absolute badge bg-danger badge-top-right">30% OFF</span>
+                        <img class="product-img" src="images/badminton-p1.webp" alt="Badminton Racket" />
+                        <div class="card-body position-relative">
+                            <h5 class="card-title mb-1"><a href="shop.html?q=Carbon%20Racket"
+                                    class="stretched-link text-dark text-decoration-none d-block text-truncate"
+                                    title="Carbon Racket">Combo set badmintion</a></h5>
+                            <div class="d-flex justify-content-between align-items-center"><span
+                                    class="fw-bold"><del>$69</del> <span class="text-danger">$48.30</span></span><a
+                                    class="btn btn-primary btn-sm" href="shop.html">Buy</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="card h-100 product-card">
+                        <span class="position-absolute badge bg-danger end-0">30% OFF</span>
+                        <img class="product-img" src="images/mips-helmet-p1.jpg" alt="Cycling Helmet" />
+                        <div class="card-body position-relative">
+                            <h5 class="card-title mb-1"><a href="shop.html?q=Cycling%20Helmet"
+                                    class="stretched-link text-dark text-decoration-none d-block text-truncate"
+                                    title="Cycling Helmet">Cycling Helmet</a></h5>
+                            <div class="d-flex justify-content-between align-items-center"><span
+                                    class="fw-bold"><del>$89</del> <span class="text-danger">$62.30</span></span><a
+                                    class="btn btn-primary btn-sm" href="shop.html">Buy</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="card h-100 product-card">
+                        <span class="position-absolute badge bg-danger end-0">30% OFF</span>
+                        <img class="product-img" src="images/yoga-mat-p1.webp" alt="Yoga Mat" />
+                        <div class="card-body position-relative">
+                            <h5 class="card-title mb-1"><a href="shop.html?q=Eco%20Yoga%20Mat"
+                                    class="stretched-link text-dark text-decoration-none d-block text-truncate"
+                                    title="Eco Yoga Mat">premium Yoga Mat</a></h5>
+                            <div class="d-flex justify-content-between align-items-center"><span
+                                    class="fw-bold"><del>$29</del> <span class="text-danger">$20.30</span></span><a
+                                    class="btn btn-primary btn-sm" href="shop.html">Buy</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="container trending-products" aria-label="Trending products">
+            <!--             
+        <section class="offer">
+            <div class="container">
+                <div>
+                    <h2 class="m-0">Best Offer: Flat 30% Off</h2>
+                    <p class="m-0">On select sports gear this week only.</p>
+                </div>
+                <a class="btn btn-light" href="shop.html">Grab Offer</a>
+            </div>
+        </section> -->
+
+            <section class="container trending-products" aria-label="Trending products">
+                <h2>Trending Products</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="card h-100 product-card">
+                            <span class="badge bg-warning">New</span>
+                            <span class="badge bg-danger badge-sale">30% OFF</span>
+                            <img class="product-img" src="images/pro-cricate-bat.webp" alt="Cricket Bat" />
+                            <div class="card-body position-relative">
+                                <h5 class="card-title mb-1"><a href="shop.html?q=Pro%20Cricket%20Bat"
+                                        class="stretched-link text-dark text-decoration-none d-block text-truncate"
+                                        title="Pro Cricket Bat">Pro Cricket Bat</a></h5>
+                                <div class="d-flex justify-content-between align-items-center"><span
+                                        class="fw-bold"><del>$99</del> <span class="text-danger">$69.30</span></span><a
+                                        class="btn btn-primary btn-sm" href="shop.html">Buy</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="card h-100 product-card">
+                            <span class="badge bg-danger badge-sale">30% OFF</span>
+                            <img class="product-img" src="images/football-p1.jpg" alt="Football" />
+                            <div class="card-body">
+                                <h5 class="card-title">Bolt Football</h5>
+                                <div class="d-flex justify-content-between align-items-center"><span
+                                        class="fw-bold"><del>$39</del> <span class="text-danger">$27.30</span></span><a
+                                        class="btn btn-primary btn-sm" href="shop.html">Buy</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="card h-100 product-card">
+                            <span class="badge bg-danger badge-sale">30% OFF</span>
+                            <img class="product-img" src="images/shose-p1.avif" alt="Running Shoes" />
+                            <div class="card-body">
+                                <h5 class="card-title">Cushion Run Shoes</h5>
+                                <div class="d-flex justify-content-between align-items-center"><span
+                                        class="fw-bold"><del>$79</del> <span class="text-danger">$55.30</span></span><a
+                                        class="btn btn-primary btn-sm" href="shop.html">Buy</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="card h-100 product-card">
+                            <span class="position-absolute badge bg-danger badge-top-right">30% OFF</span>
+                            <img class="product-img" src="images/badminton-p1.webp" alt="Badminton Racket" />
+                            <div class="card-body">
+                                <h5 class="card-title">combo set badminton</h5>
+                                <div class="d-flex justify-content-between align-items-center"><span
+                                        class="fw-bold"><del>$69</del> <span class="text-danger">$48.30</span></span><a
+                                        class="btn btn-primary btn-sm" href="shop.html">Buy</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="card h-100 product-card">
+                            <span class="position-absolute badge bg-danger end-0">30% OFF</span>
+                            <img class="product-img" src="images/mips-helmet-p1.jpg" alt="Cycling Helmet" />
+                            <div class="card-body">
+                                <h5 class="card-title">Cycling Helmet</h5>
+                                <div class="d-flex justify-content-between align-items-center"><span
+                                        class="fw-bold"><del>$89</del> <span class="text-danger">$62.30</span></span><a
+                                        class="btn btn-primary btn-sm" href="shop.html">Buy</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="card h-100 product-card">
+                            <span class="position-absolute badge bg-danger end-0">30% OFF</span>
+                            <img class="product-img" src="images/yoga-mat-p1.webp" alt="Yoga Mat" />
+                            <div class="card-body">
+                                <h5 class="card-title">premium Yoga Mat</h5>
+                                <div class="d-flex justify-content-between align-items-center"><span
+                                        class="fw-bold"><del>$29</del> <span class="text-danger">$20.30</span></span><a
+                                        class="btn btn-primary btn-sm" href="shop.html">Buy</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Diwali Special Offer -->
+
+
+            <section class="cta container">
+                <p>Join thousands of athletes shopping smarter with SportyMall</p>
+            </section>
+    </main>
+
+    <footer class="site-footer bg-white border-top mt-5">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-12 col-md-4 mb-4">
+                    <a class="brand d-inline-flex align-items-center mb-2" href="index.html"
+                        aria-label="SportyMall Home">
+                        <img class="logo-img footer-logo" src="images/logo.png" alt="sportyMALL logo">
+                        <span class="ms-2 fw-bold">SportyMall</span>
+                    </a>
+                    <p class="text-muted small">All the sports gear you need in one place. Fast shipping, easy returns.
+                    </p>
+                </div>
+                <div class="col-6 col-md-2 mb-4">
+                    <h6>Quick links</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="offers.html">Offers</a></li>
+                        <li><a href="help.html">Help</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <h6>Support</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-3 mb-4">
+                    <h6>Newsletter</h6>
+                    <form id="footerNewsletter" class="d-flex" role="form">
+                        <input type="email" id="newsletterEmail" class="form-control form-control-sm me-2"
+                            placeholder="Your email" aria-label="Email">
+                        <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
+                    </form>
+                    <div class="mt-3">
+                        <a href="#" class="me-2 text-decoration-none">Twitter</a>
+                        <a href="#" class="me-2 text-decoration-none">Instagram</a>
+                        <a href="#" class="text-decoration-none">Facebook</a>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="footer-bottom d-flex flex-column flex-md-row align-items-center justify-content-between mt-4 pt-3 border-top">
+                <small class="text-muted">© <span id="year"></span> SportyMall. All rights reserved.</small>
+                <div class="text-muted small">Made with ❤️ for sports lovers</div>
+            </div>
+        </div>
+    </footer>
+    <!-- Bootstrap JS Bundle (Popper included) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shop • SportyMall</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23F57C00'/%3E%3Cpath d='M5 22c6 3 16 4 22-2' stroke='%230D47A1' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="SportyMall Home">
+                <img class="logo-img" src="images/logo.png" alt="sportyMALL logo" />
+            </a>
+            <nav class="site-nav" aria-label="Primary">
+                <ul></ul>
+            </nav>
+            <div class="header-actions">
+                <a href="index.html" class="btn btn-outline-secondary icon-btn" aria-label="Home">
+                    <i class="bi bi-house-fill"></i>
+                </a>
+                <div class="dropdown">
+                    <button class="btn btn-light border-0 p-2" type="button" id="accountMenu" data-bs-toggle="dropdown"
+                        aria-expanded="false" aria-label="My account">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="7" r="4" stroke="#0D47A1" stroke-width="2" />
+                            <path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="#0D47A1" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountMenu">
+                        <li><a class="dropdown-item" href="login.html">Login</a></li>
+                        <li><a class="dropdown-item" href="register.html">Register</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="index.html">Home</a></li>
+                    </ul>
+                </div>
+                <a href="cart.html" class="btn btn-outline-primary icon-btn cart-btn" aria-label="Cart">
+                    <i class="bi bi-cart-fill"></i>
+                    <span class="badge bg-danger">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container shop-main">
+        <div class="filter-section bg-light p-3 rounded-3 mb-4">
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="input-group search-ui">
+                        <span class="input-group-text bg-white border-end-0" id="search-addon"><i
+                                class="bi bi-search"></i></span>
+                        <input type="search" id="searchInput" class="form-control form-control-lg rounded-start"
+                            placeholder="Search products, categories or brands" aria-label="Search products"
+                            aria-describedby="search-addon" />
+                        <button id="searchClear" class="btn btn-outline-secondary d-none" type="button"
+                            aria-label="Clear search"><i class="bi bi-x-lg"></i></button>
+                        <button id="searchBtn" class="btn btn-primary" type="button" aria-label="Search products">
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <select id="categoryFilter" class="form-select">
+                        <option value="">All sports</option>
+                        <option>Cricket</option>
+                        <option>Football</option>
+                        <option>Gym & Fitness</option>
+                        <option>Running</option>
+                        <option>Badminton</option>
+                        <option>Basketball</option>
+                        <option>Tennis</option>
+                        <option>Swimming</option>
+                        <option>Cycling</option>
+                        <option>Yoga</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-4">
+                    <select id="sortBy" class="form-select">
+                        <option value="relevance">Sort by: Relevance</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name-asc">Name: A to Z</option>
+                        <option value="name-desc">Name: Z to A</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text">Price Range</span>
+                        <input type="number" id="minPrice" class="form-control" placeholder="Min" min="0" step="1">
+                        <input type="number" id="maxPrice" class="form-control" placeholder="Max" min="0" step="1">
+                    </div>
+                </div>
+            </div>
+            <div id="activeFilters" class="mt-3 d-flex flex-wrap gap-2">
+                <!-- Active filters will be added here dynamically -->
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h1 class="h3 m-0">Shop</h1>
+            <div id="resultsCount" class="text-muted">
+                <!-- Results count will be added here dynamically -->
+            </div>
+        </div>
+
+        <div id="noResults" class="alert alert-secondary hidden" role="status">No products found. Try a different search
+            or category.</div>
+
+        <!-- Product Offers Section: improved UI with emoji and badges -->
+        <div class="offers-section mb-4">
+            <h2 class="h4 mb-3">Special Offers</h2>
+            <div class="row g-3">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card offer-card shadow-sm h-100 border-0 text-white bg-gradient-winter p-3 rounded-3"
+                        role="region" aria-label="Winter Sale">
+                        <div class="card-body d-flex align-items-start gap-3">
+                            <div class="emoji" aria-hidden="true">❄️</div>
+                            <div>
+                                <h3 class="h6 mb-1">Winter Sale <span class="badge bg-light text-dark ms-2">20%
+                                        OFF</span></h3>
+                                <p class="mb-1 small">Get 20% OFF on all running shoes</p>
+                                <div class="small text-opacity-75">Use code: <strong>RUN20</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card offer-card shadow-sm h-100 border-0 text-white bg-gradient-free p-3 rounded-3"
+                        role="region" aria-label="Free Shipping">
+                        <div class="card-body d-flex align-items-start gap-3">
+                            <div class="emoji" aria-hidden="true">🚚</div>
+                            <div>
+                                <h3 class="h6 mb-1">Free Shipping <span class="badge bg-light text-dark ms-2">On
+                                        $100+</span></h3>
+                                <p class="mb-1 small">Free delivery on orders over $100</p>
+                                <div class="small text-opacity-75">No code needed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card offer-card shadow-sm h-100 border-0 text-dark bg-gradient-bundle p-3 rounded-3"
+                        role="region" aria-label="Bundle Deal">
+                        <div class="card-body d-flex align-items-start gap-3">
+                            <div class="emoji" aria-hidden="true">🎁</div>
+                            <div>
+                                <h3 class="h6 mb-1">Bundle Deal <span
+                                        class="badge bg-secondary text-white ms-2">Bundle</span></h3>
+                                <p class="mb-1 small">Buy any 2 items, get 15% OFF</p>
+                                <div class="small text-opacity-75">Use code: <strong>BUNDLE15</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3" id="productGrid">
+            <!-- Reuse the same 10 products as cards -->
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p1" data-name="Pro Cricket Bat" data-category="Cricket"
+                    data-price="99">
+                    <img class="product-img" src="images/bat-p2.jpg" alt="Cricket Bat" />
+                    <div class="card-body">
+                        <h5 class="card-title">DCS cricket Bat</h5>
+                        <p class="card-text text-muted">(Hand-Crafted) - DSC-Cricket bat</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$99</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p1" data-name="Pro Cricket Bat" data-category="Cricket"
+                    data-price="99">
+                    <img class="product-img" src="images/pro-cricate-bat.webp" alt="Cricket Bat" />
+                    <div class="card-body">
+                        <h5 class="card-title">Pro Cricket Bat</h5>
+                        <p class="card-text text-muted">English willow, lightweight balance.</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$99</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p2" data-name="Match Football" data-category="Football"
+                    data-price="39">
+                    <img class="product-img" src="images/football-p1.jpg" alt="Football" />
+                    <div class="card-body">
+                        <h5 class="card-title">Bolt Football</h5>
+                        <p class="card-text text-muted">FIFA-approved PU surface.</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$39</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p2" data-name="Match Football" data-category="Football"
+                    data-price="39">
+                    <img class="product-img" src="images/football-p2.jpg" alt="Football" />
+                    <div class="card-body">
+                        <h5 class="card-title">Vector X Football</h5>
+                        <p class="card-text text-muted">Vector X Arena Soft Shiny PU Hand Stitched</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$39</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p2" data-name="Match Football" data-category="Football"
+                    data-price="39">
+                    <img class="product-img" src="images/football-p3.jpg" alt="Football" />
+                    <div class="card-body">
+                        <h5 class="card-title">Victeam Sports Football</h5>
+                        <p class="card-text text-muted">Original PU Leather Soccer Ball For Top Game</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$39</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p3" data-name="Hex Dumbbells 10kg"
+                    data-category="Gym & Fitness" data-price="59">
+                    <img class="product-img"
+                        src="images/dumbal-p1.webp"alt="Dumbbells" />
+                    <div class="card-body">
+                        <h5 class="card-title">Hex Dumbbells 10kg</h5>
+                        <p class="card-text text-muted">Anti-roll, rubber coated pair.</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$59</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p4" data-name="Cushion Run Shoes" data-category="Running"
+                    data-price="79">
+                    <img class="product-img"
+                        src="images/shose-p1.avif"
+                        alt="Running Shoes" />
+                    <div class="card-body">
+                        <h5 class="card-title">Cushion Run Shoes</h5>
+                        <p class="card-text text-muted">Breathable mesh, road-ready.</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$79</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p5" data-name="Carbon Racket" data-category="Badminton"
+                    data-price="69">
+                    <img class="product-img"
+                        src="images/badminton-p1.webp"
+                        alt="Badminton Racket" />
+                    <div class="card-body">
+                        <h5 class="card-title">combo set badminton</h5>
+                        <p class="card-text text-muted">best badminton racket for you .</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$69</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p6" data-name="Indoor Basketball"
+                    data-category="Basketball" data-price="45">
+                    <img class="product-img"
+                        src="images/Basketballs-p1.jpg"
+                        alt="Basketball" />
+                    <div class="card-body">
+                        <h5 class="card-title"> Victeam Sports Basketball</h5>
+                        <p class="card-text text-muted">Custom Logo Leather Basketball</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$45</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p7" data-name="Tour Tennis Racquet" data-category="Tennis"
+                    data-price="129">
+                    <img class="product-img"
+                        src="images/tecnifibre-p1.jpg"alt="Tennis Racquet" />
+                    <div class="card-body">
+                        <h5 class="card-title">Tennis Racket Adult Tecnifibre</h5>
+                        <p class="card-text text-muted">Tennis Racket Adult Tecnifibre T-Fight ISO Tennis Racket - 300g Unstrung (98 Sq In Head) Tecnifibre</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$129</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p8" data-name="Anti-Fog Goggles" data-category="Swimming"
+                    data-price="19">
+                    <img class="product-img"
+                        src="images/googles-p1.jpg"alt="Swimming Goggles" />
+                    <div class="card-body">
+                        <h5 class="card-title">Swimming Goggles Silicone Anti-Fog</h5>
+                        <p class="card-text text-muted">UV Protection for Adults Men Women Kids</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$19</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p9" data-name="Cycling Helmet" data-category="Cycling"
+                    data-price="89">
+                    <img class="product-img"
+                        src="images/mips-helmet-p1.jpg" alt="Cycling Helmet" />
+                    <div class="card-body">
+                        <h5 class="card-title">Cycling Helmet</h5>
+                        <p class="card-text text-muted">Buy Uvex React MIPS Helmet online at Sport Conrad</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$89</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p10" data-name="Eco Yoga Mat" data-category="Yoga"
+                    data-price="29">
+                    <img class="product-img"
+                        src="images/yoga-mat-p1.webp" alt="Yoga Mat" />
+                    <div class="card-body">
+                        <h5 class="card-title">Premium Yoga Mat</h5>
+                        <p class="card-text text-muted">Premium 6 MM TPE Non Slip, Unrolls Flat Always Yoga Mat</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$29</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p1" data-name="Pro Cricket Bat" data-category="Cricket"
+                    data-price="99">
+                    <img class="product-img" src="images/bat-p2.jpg" alt="Cricket Bat" />
+                    <div class="card-body">
+                        <h5 class="card-title">DCS cricket Bat</h5>
+                        <p class="card-text text-muted">(Hand-Crafted) - DSC-Cricket bat</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$99</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p1" data-name="Pro Cricket Bat" data-category="Cricket"
+                    data-price="99">
+                    <img class="product-img" src="images/pro-cricate-bat.webp" alt="Cricket Bat" />
+                    <div class="card-body">
+                        <h5 class="card-title">Pro Cricket Bat</h5>
+                        <p class="card-text text-muted">English willow, lightweight balance.</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$99</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p2" data-name="Match Football" data-category="Football"
+                    data-price="39">
+                    <img class="product-img" src="images/football-p1.jpg" alt="Football" />
+                    <div class="card-body">
+                        <h5 class="card-title">Bolt Football</h5>
+                        <p class="card-text text-muted">FIFA-approved PU surface.</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$39</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p2" data-name="Match Football" data-category="Football"
+                    data-price="39">
+                    <img class="product-img" src="images/football-p2.jpg" alt="Football" />
+                    <div class="card-body">
+                        <h5 class="card-title">Vector X Football</h5>
+                        <p class="card-text text-muted">Vector X Arena Soft Shiny PU Hand Stitched</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$39</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p2" data-name="Match Football" data-category="Football"
+                    data-price="39">
+                    <img class="product-img" src="images/football-p3.jpg" alt="Football" />
+                    <div class="card-body">
+                        <h5 class="card-title">Victeam Sports Football</h5>
+                        <p class="card-text text-muted">Original PU Leather Soccer Ball For Top Game</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$39</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p3" data-name="Hex Dumbbells 10kg"
+                    data-category="Gym & Fitness" data-price="59">
+                    <img class="product-img"
+                        src="images/dumbal-p1.webp"alt="Dumbbells" />
+                    <div class="card-body">
+                        <h5 class="card-title">Hex Dumbbells 10kg</h5>
+                        <p class="card-text text-muted">Anti-roll, rubber coated pair.</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$59</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p4" data-name="Cushion Run Shoes" data-category="Running"
+                    data-price="79">
+                    <img class="product-img"
+                        src="images/shose-p1.avif"
+                        alt="Running Shoes" />
+                    <div class="card-body">
+                        <h5 class="card-title">Cushion Run Shoes</h5>
+                        <p class="card-text text-muted">Breathable mesh, road-ready.</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$79</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p5" data-name="Carbon Racket" data-category="Badminton"
+                    data-price="69">
+                    <img class="product-img"
+                        src="images/badminton-p1.webp"
+                        alt="Badminton Racket" />
+                    <div class="card-body">
+                        <h5 class="card-title">combo set badminton</h5>
+                        <p class="card-text text-muted">best badminton racket for you .</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$69</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p6" data-name="Indoor Basketball"
+                    data-category="Basketball" data-price="45">
+                    <img class="product-img"
+                        src="images/Basketballs-p1.jpg"
+                        alt="Basketball" />
+                    <div class="card-body">
+                        <h5 class="card-title"> Victeam Sports Basketball</h5>
+                        <p class="card-text text-muted">Custom Logo Leather Basketball</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$45</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p7" data-name="Tour Tennis Racquet" data-category="Tennis"
+                    data-price="129">
+                    <img class="product-img"
+                        src="images/tecnifibre-p1.jpg"alt="Tennis Racquet" />
+                    <div class="card-body">
+                        <h5 class="card-title">Tennis Racket Adult Tecnifibre</h5>
+                        <p class="card-text text-muted">Tennis Racket Adult Tecnifibre T-Fight ISO Tennis Racket - 300g Unstrung (98 Sq In Head) Tecnifibre</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$129</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p8" data-name="Anti-Fog Goggles" data-category="Swimming"
+                    data-price="19">
+                    <img class="product-img"
+                        src="images/googles-p1.jpg"alt="Swimming Goggles" />
+                    <div class="card-body">
+                        <h5 class="card-title">Swimming Goggles Silicone Anti-Fog</h5>
+                        <p class="card-text text-muted">UV Protection for Adults Men Women Kids</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$19</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p9" data-name="Cycling Helmet" data-category="Cycling"
+                    data-price="89">
+                    <img class="product-img"
+                        src="images/mips-helmet-p1.jpg" alt="Cycling Helmet" />
+                    <div class="card-body">
+                        <h5 class="card-title">Cycling Helmet</h5>
+                        <p class="card-text text-muted">Buy Uvex React MIPS Helmet online at Sport Conrad</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$89</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 product-card" data-id="p10" data-name="Eco Yoga Mat" data-category="Yoga"
+                    data-price="29">
+                    <img class="product-img"
+                        src="images/yoga-mat-p1.webp" alt="Yoga Mat" />
+                    <div class="card-body">
+                        <h5 class="card-title">Premium Yoga Mat</h5>
+                        <p class="card-text text-muted">Premium 6 MM TPE Non Slip, Unrolls Flat Always Yoga Mat</p>
+                        <div class="d-flex justify-content-between align-items-center"><span
+                                class="fw-bold">$29</span><button class="btn btn-primary btn-sm add-to-cart"
+                                type="button">Add to Cart</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="year"></span> SportyMall. All rights reserved.</p>
+            <nav aria-label="Footer">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script>
+        // Helper for improved search UI: clear button and Enter behavior
+        (function () {
+            var input = document.getElementById('searchInput');
+            var clearBtn = document.getElementById('searchClear');
+            var searchBtn = document.getElementById('searchBtn');
+            if (!input) return;
+            input.addEventListener('input', function () {
+                if (input.value && input.value.trim().length) clearBtn && clearBtn.classList.remove('d-none'); else clearBtn && clearBtn.classList.add('d-none');
+            });
+            if (clearBtn) clearBtn.addEventListener('click', function () { input.value = ''; input.dispatchEvent(new Event('input')); input.focus(); });
+            // allow Enter to trigger search button click
+            input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); searchBtn && searchBtn.click(); } });
+        })();
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>
